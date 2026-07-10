@@ -14,6 +14,17 @@ func TestSyncCommandExposesWebhookFlags(t *testing.T) {
 	}
 }
 
+func TestSyncCommandKeepsSendDelegateDisabledByDefault(t *testing.T) {
+	cmd := newSyncCmd(&rootFlags{})
+	flag := cmd.Flags().Lookup("send-delegate")
+	if flag == nil {
+		t.Fatal("missing --send-delegate flag")
+	}
+	if flag.DefValue != "false" {
+		t.Fatalf("--send-delegate default = %q, want false", flag.DefValue)
+	}
+}
+
 func TestSyncCommandRequiresWebhookForSecret(t *testing.T) {
 	cmd := newSyncCmd(&rootFlags{})
 	cmd.SetArgs([]string{"--webhook-secret", "secret"})
